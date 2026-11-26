@@ -55,7 +55,7 @@ export function AppShell({
   }, [showProfileMenu])
 
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row w-full max-w-full overflow-x-hidden">
+    <div className="flex min-h-screen flex-col lg:flex-row">
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex lg:w-60 lg:shrink-0 lg:flex-col lg:border-r lg:border-outline-variant lg:bg-surface-container-lowest lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
         <div className="flex items-center gap-2 border-b border-outline-variant px-5 py-5">
@@ -132,7 +132,7 @@ export function AppShell({
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col min-w-0 w-full overflow-x-hidden">
+      <div className="flex flex-1 flex-col min-w-0">
         {/* Desktop top bar */}
         <div className="hidden items-center justify-between border-b border-outline-variant bg-surface-container-lowest/95 backdrop-blur-sm px-6 py-3 lg:flex lg:sticky lg:top-0 lg:z-30">
           <div className="flex items-center gap-2">
