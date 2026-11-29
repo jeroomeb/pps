@@ -424,6 +424,7 @@ export async function bulkUpdateLeadStatus(ids: string[], status: OutreachStatus
  */
 export async function runScraperPipeline(params?: {
   communityType?: CommunityType
+  state?: string
   county?: string
   limit?: number
 }): Promise<{ newLeads: GrowthLead[]; duplicateCount: number }> {
@@ -440,6 +441,7 @@ export async function runScraperPipeline(params?: {
         community_type: l.community_type,
         address: l.address,
         municipality_town: l.municipality_town,
+        state: l.state || 'NJ',
         county: l.county,
         key_amenities_notes: l.key_amenities_notes,
         target_gatekeeper_name: l.target_gatekeeper_name,

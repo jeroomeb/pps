@@ -14,7 +14,7 @@ interface RunScraperModalProps {
 
 export function RunScraperModal({ isOpen, onClose, onDiscoveryComplete }: RunScraperModalProps) {
   const [targetType, setTargetType] = useState<CommunityType | 'all'>('all')
-  const [targetCounty, setTargetCounty] = useState<string>('all')
+  const [targetState, setTargetState] = useState<string>('all')
   const [batchLimit, setBatchLimit] = useState<number>(5)
 
   const [isRunning, setIsRunning] = useState(false)
@@ -43,7 +43,7 @@ export function RunScraperModal({ isOpen, onClose, onDiscoveryComplete }: RunScr
     try {
       const res = await runScraperPipeline({
         communityType: targetType === 'all' ? undefined : targetType,
-        county: targetCounty === 'all' ? undefined : targetCounty,
+        state: targetState === 'all' ? undefined : targetState,
         limit: batchLimit,
       })
 
@@ -133,23 +133,26 @@ export function RunScraperModal({ isOpen, onClose, onDiscoveryComplete }: RunScr
                 </select>
               </div>
 
-              {/* Target County */}
+              {/* Target State */}
               <div>
                 <label className="block text-xs font-semibold text-on-surface mb-1">
-                  Target County / Geographic Metro
+                  State
                 </label>
                 <select
-                  value={targetCounty}
-                  onChange={(e) => setTargetCounty(e.target.value)}
+                  value={targetState}
+                  onChange={(e) => setTargetState(e.target.value)}
                   className="w-full px-3 py-2 text-xs font-semibold rounded-lg border border-outline-variant bg-surface-container-low text-on-surface focus:outline-hidden focus:border-primary transition"
                 >
-                  <option value="all">All Target Corridors</option>
-                  <option value="Middlesex">Middlesex (Rutgers / New Brunswick Corridor)</option>
-                  <option value="Ocean">Ocean (Point Pleasant &amp; Seaside Motel Shoreline)</option>
-                  <option value="Hudson">Hudson (Gold Coast Luxury High-Rises)</option>
-                  <option value="Gloucester">Gloucester (Rowan University Student Hub)</option>
-                  <option value="Essex">Essex (Montclair State Student Hub)</option>
-                  <option value="Mercer">Mercer (Princeton &amp; Route 1 Commercial)</option>
+                  <option value="all">All Target States (Statewide Discovery)</option>
+                  <option value="NJ">New Jersey (NJ)</option>
+                  <option value="NY">New York (NY)</option>
+                  <option value="PA">Pennsylvania (PA)</option>
+                  <option value="CT">Connecticut (CT)</option>
+                  <option value="DE">Delaware (DE)</option>
+                  <option value="MD">Maryland (MD)</option>
+                  <option value="FL">Florida (FL)</option>
+                  <option value="TX">Texas (TX)</option>
+                  <option value="CA">California (CA)</option>
                 </select>
               </div>
 

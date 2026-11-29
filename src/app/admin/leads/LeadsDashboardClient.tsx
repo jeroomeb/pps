@@ -397,7 +397,7 @@ export function LeadsDashboardClient({
               type="button"
               onClick={() => setIsScraperModalOpen(true)}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 transition shadow-xs"
-              title="Launch automated multi-source scraper for target counties and classes"
+              title="Launch automated multi-source scraper for target states and classes"
             >
               <Sparkles size={14} />
               Run Scraper

@@ -7,6 +7,7 @@ export interface ScraperDiscoveryPoolItem {
   community_type: CommunityType
   address: string
   municipality_town: string
+  state?: string
   county: string
   key_amenities_notes: string
   target_gatekeeper_name: string
@@ -206,7 +207,7 @@ export const DISCOVERY_CATALOG: ScraperDiscoveryPoolItem[] = [
  */
 export function discoverPropertiesFromCatalog(
   existingLeads: GrowthLead[],
-  filters?: { communityType?: CommunityType; county?: string; limit?: number }
+  filters?: { communityType?: CommunityType; state?: string; county?: string; limit?: number }
 ): { newLeads: GrowthLead[]; duplicateCount: number } {
   const existingKeys = new Set(
     existingLeads.map((l) => normalizePropertyKey(l.property_name, l.address))
@@ -216,6 +217,11 @@ export function discoverPropertiesFromCatalog(
 
   if (filters?.communityType && filters.communityType !== ('all' as unknown)) {
     candidates = candidates.filter((c) => c.community_type === filters.communityType)
+  }
+  if (filters?.state && filters.state !== 'all') {
+    candidates = candidates.filter(
+      (c) => (c.state || 'NJ').toLowerCase() === filters.state!.toLowerCase()
+    )
   }
   if (filters?.county && filters.county !== 'all') {
     candidates = candidates.filter((c) =>
@@ -247,7 +253,7 @@ export function discoverPropertiesFromCatalog(
       community_type: item.community_type,
       address: item.address,
       municipality_town: item.municipality_town,
-      state: 'NJ',
+      state: item.state || 'NJ',
       county: item.county,
       key_amenities_notes: item.key_amenities_notes,
       target_gatekeeper_name: item.target_gatekeeper_name,
