@@ -994,9 +994,9 @@ export function LeadsDashboardClient({
               <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
                 Secondary Sending Inboxes
               </span>
-              <div className="text-xl font-black font-headline text-on-surface">10 Inboxes Active</div>
+              <div className="text-xl font-black font-headline text-on-surface">8 Inboxes Active</div>
               <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
-                Across 5 Isolated Domains (50/day cap)
+                Across 4 Isolated Domains (50/day cap)
               </p>
             </Card>
 

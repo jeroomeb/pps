@@ -6,15 +6,14 @@ import type {
 } from '@/types/growth-leads'
 
 /**
- * 4–5 Dedicated Secondary Sending Domains
- * Protects amenityops.app primary domain reputation
+ * 4 Dedicated Secondary Sending Domains
+ * Protects amenityops.com / amenityops.app primary domain reputation
  */
 export const SECONDARY_SENDING_DOMAINS = [
-  'getamenityops.com',
   'amenityopshq.com',
-  'useamenityops.com',
+  'getamenityops.com',
   'tryamenityops.com',
-  'amenityops.co',
+  'useamenityops.com',
 ]
 
 /**
